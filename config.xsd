@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://w3.org">
+    <xs:element name="configuration" type="configurationType"/>
+    <xs:complexType name="keysType">
+        <xs:sequence>
+            <xs:element type="keyType" name="key" maxOccurs="unbounded" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="keyType">
+        <xs:sequence>
+            <xs:element type="xs:string" name="type"/>
+            <xs:element type="xs:string" name="value"/>
+        </xs:sequence>
+        <xs:attribute type="xs:string" name="position" use="optional"/>
+    </xs:complexType>
+    <xs:complexType name="configurationType">
+        <xs:sequence>
+            <xs:element type="xs:string" name="server" maxOccurs="1" minOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>Name of the Lotus Notes server</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element type="xs:string" name="filename" maxOccurs="1" minOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>Name of the Lotus Notes database file. For Unix/Linux servers, it is
+                        case-sensitive.
+                        Always use a forward slash as a separator. Works in all operating systems!
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element type="xs:string" name="search" maxOccurs="1" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Expression to search for documents in the database. The expression syntax
+                        is described in the IBM Domino Designer Help
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element type="xs:string" name="view" maxOccurs="1" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Name of the view for searching documents in the database. If
+                        empty, the search formula above will be used.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element type="keysType" name="keys" maxOccurs="unbounded" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Keys for searching documents in the view. If empty, all documents
+                        from the view will be used. Consists of an array of key elements with the position attribute
+                        indicating the position of the key in a multivalue key. type - Lotus Notes data type,
+                        allowed values: Integer, Double, String, DateTime, DateRange. value - key value.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element type="xs:string" name="output" maxOccurs="1" minOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>Name of the Microsoft Excel file to save the export results. You can include the
+                        current date and time
+                        in the file name as follows: output-{date:ddMMyyyyHHmmss}.xlsx — this will be converted to
+                        output-03122026125500.xlsx.
+                        java.time.format.DateTimeFormatter is used for date formatting. Do not use characters invalid
+                        for file names in your
+                        file system as date and time separators, such as colons in macOS or forward slashes in Linux.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element type="fieldsType" name="fields" maxOccurs="unbounded" minOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>List of fields to export. position = column number in the Microsoft
+                        Excel file. value = document field name in Lotus Notes or @formula to calculate
+                        the value. title = column name in the Microsoft Excel file.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="fieldType">
+        <xs:sequence>
+            <xs:element type="xs:string" minOccurs="1" maxOccurs="1" name="title"/>
+            <xs:element type="xs:string" minOccurs="1" maxOccurs="1" name="value"/>
+        </xs:sequence>
+        <xs:attribute type="xs:string" name="position" use="optional"/>
+    </xs:complexType>
+    <xs:complexType name="fieldsType">
+        <xs:sequence>
+            <xs:element type="fieldType" name="field" maxOccurs="unbounded" minOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>
