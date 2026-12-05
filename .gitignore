@@ -1,1 +1,9 @@
-/build.xml
+.idea/
+.settings/
+.vscode/
+.classpath/
+.gitignore/
+.project/
+build/
+target/
+/*.xml

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Name of the Lotus Notes server -->
+    <server>YOUR_DOMINO_SERVER_NAME</server>
+
+    <!-- Name of the Lotus Notes database file. For Unix/Linux servers, it is case-sensitive.
+          Always use a forward slash as a separator. Works in all operating systems! -->
+    <filename>YOUR_DATABASE_FILE_NAME</filename>
+
+    <!-- Expression to search for documents in the database.
+          The expression syntax is described in the IBM Domino Designer Help
+          Leave this blank if you are using search by view.  -->
+    <search>Form = "Form" &amp; @Text(@Created; "D0S0") = "01.01.2001" &amp; Type = "1" &amp; Status = "1"</search>
+
+    <!-- Name of the Domino view for searching documents in the database.
+           If empty, will use the search expression above.
+           Leave this blank if you are using a search formula. -->
+    <view>VIEW_NAME</view>
+
+    <!-- Keys for searching documents in the view. If "keys" is empty, then all documents from the view will be used.
+          For multivalue keys, specify multiple key values with the attribute 'position',
+          indicating the position of the key in the multivalue key. 'type' - type of Lotus Notes data,
+          allowed: Integer, Double, String, lotus.domino.DateTime, lotus.domino.DateRange. -->
+    <keys>
+        <key position="">
+            <type></type>
+            <value></value>
+        </key>
+    </keys>
+
+    <!-- Name of the Microsoft Excel file to save the export results.
+           You can add the current date and time to the filename using the format {date:DATE_TIME_FORMAT_MASK}.
+           Use a date-time format mask that is compatible with java.time.format.DateTimeFormatter. -->
+    <output>
+        output-{date:ddMMyyyyHHmmss}.xlsx
+    </output>
+
+    <!-- List of fields to export. position = column number in the Microsoft Excel file. value = name of the document
+          field in Lotus Notes or @formula for calculating the value. title = column name in the Microsoft Excel file. -->
+    <fields>
+
+        <field position="1">
+            <title>Date</title>
+            <value>@Modified</value>
+        </field>
+
+        <field position="2">
+            <title>COLUMN_HEADER</title>
+            <value>FILED_NAME OR @FORMULA THAT CALCULATES A VALUE</value>
+        </field>
+
+        <field position="3">
+            <title>Document Link</title>
+            <value>"notes://SERVER_NAME/DATABASE_REPLICA_ID/0/" + @Text(@DocumentUniqueID)</value>
+        </field>
+        ....
+
+    </fields>
+
+</configuration>
