@@ -1,4 +1,4 @@
-# Export Lotus Notes data into Microsoft Excel
+# Exporting data from Lotus Notes to Microsoft Excel
 
 ### README.md (English)
 
